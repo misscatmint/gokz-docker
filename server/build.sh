@@ -11,8 +11,8 @@ set -Eeuo pipefail
 : "${GOKZ_SHA256:=303d6f7acfb61a91fdf3f3753f096695a98c2118fb1aee0038434d563564f930}"
 : "${STEAMWORKS:=https://github.com/alliedmodders/SM-SteamWorks/releases/download/v1.2.167/SteamWorks-1.2.167-sm1.12-linux.tar.gz}"
 : "${STEAMWORKS_SHA256:=af5d01b170b866f9e377d3739bded46138044cc54fb7c381ba77d34e07bb783c}"
-: "${GLOBALAPI:=https://github.com/misscatmint/csgo-sm-globalapi/releases/download/v2.1.0/GlobalAPI-v2.1.0.zip}"
-: "${GLOBALAPI_SHA256:=a7f16bb752ba836916e016e291fde41beaf1fe0022fb2d0032cc488ffe7cf72b}"
+: "${GLOBALAPI:=https://github.com/KZGlobalTeam/csgo-sm-globalapi/releases/download/2.1.0/GlobalAPI-v2.1.0.zip}"
+: "${GLOBALAPI_SHA256:=6035421c36e8bfe620d41ed656a9dc67cb04a7b970a5975aa19f963beb9f24d5}"
 
 [[ $# == 1 && ! -e $1 ]] || {
     echo "usage: build.sh OUT (OUT must not exist)" >&2
