@@ -202,7 +202,7 @@ creates a missing one itself, root owns it and the server can't write to it.
 ## GOKZ build
 
 The image bundles
-[GOKZ 3.8.0-srs1](https://github.com/misscatmint/gokz/releases/tag/3.8.0-srs1)
+[GOKZ 3.8.0-srs2](https://github.com/misscatmint/gokz/releases/tag/3.8.0-srs2)
 along with the SteamWorks and GlobalAPI versions it needs. Each one is a build
 argument, so you can swap in another release or your own fork.
 
