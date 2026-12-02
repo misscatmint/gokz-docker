@@ -8,4 +8,4 @@ exec /data/srcds_linux \
      -noautoupdate -nobreakpad -nohltv -tickrate 128 \
      -maxplayers_override "$MAXPLAYERS" $FLAGS \
      +con_logfile "logs/console-$PORT.log" +con_timestamp 1 \
-     +servercfgfile "\"$SERVERCFG\"" +"$MAPCMD" "$MAP"
+     +servercfgfile "\"$SERVERCFG\"" +sv_pure 0 +"$MAPCMD" "$MAP"
