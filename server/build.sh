@@ -7,8 +7,8 @@ set -Eeuo pipefail
 
 # Swappable with build args or environment variables (see README); empty
 # means default.
-: "${GOKZ:=https://github.com/misscatmint/gokz/releases/download/3.8.0-srs2/GOKZ-v3.8.0-srs2.zip}"
-: "${GOKZ_SHA256:=303d6f7acfb61a91fdf3f3753f096695a98c2118fb1aee0038434d563564f930}"
+: "${GOKZ:=https://github.com/misscatmint/gokz/releases/download/3.8.0-srs3/GOKZ-v3.8.0-srs3.zip}"
+: "${GOKZ_SHA256:=2e41a375b21a05aba5712fce785da12b9cc140a3fda1531f9e2ef9e79d64afc5}"
 : "${STEAMWORKS:=https://github.com/alliedmodders/SM-SteamWorks/releases/download/v1.2.167/SteamWorks-1.2.167-sm1.12-linux.tar.gz}"
 : "${STEAMWORKS_SHA256:=af5d01b170b866f9e377d3739bded46138044cc54fb7c381ba77d34e07bb783c}"
 : "${GLOBALAPI:=https://github.com/KZGlobalTeam/csgo-sm-globalapi/releases/download/2.1.0/GlobalAPI-v2.1.0.zip}"
@@ -78,15 +78,15 @@ unpack https://github.com/zer0k-z/csgo-multi-appid/releases/download/v1.0.2/csgo
        a7b8f0073328d592481eb48f16e9e1479fac66200e9eda67b4e0ec9dce8ecc39
 unpack https://github.com/misscatmint/csgo-steam-reconnect/releases/download/v1.0.0/csgo-steam-reconnect-v1.0.0-linux.zip \
        04bfbf9d3524bdeb4410ce475bb60b0eb57baf97b6545cc00a0ce5d9a5faa157
-unpack https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1229/mmsource-1.12.0-git1229-linux.tar.gz \
-       df2f8723741d90aea730e06103e57844bac970225be9fd4137ed1d2b753bedb2
+unpack https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1231/mmsource-1.12.0-git1231-linux.tar.gz \
+       12605ab107b2dbf0c3820b48c37b0e5fc0dde92acbb8d7282e6a92d06aa36a74
 unpack https://github.com/misscatmint/mm-autorestart/releases/download/4.0.0/autorestart-linux-mm-1.12.zip \
        1caf50489958e6613b5bf103636bcd392ef92f85194abf862dc8501b6c68a194
-unpack https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7260/sourcemod-1.12.0-git7260-linux.tar.gz \
-       b01719e6143bc7d5bb63aae8086d031574da6ef838f041ba4b8ab72c8c75b888 \
+unpack https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7265/sourcemod-1.12.0-git7265-linux.tar.gz \
+       10e91e2baf0417eb8ee1d2a378f2fc7e4375741fb823773f89f80ce85b277e49 \
        --exclude=addons/sourcemod/scripting
-unpack -s linux https://builds.limetech.io/files/accelerator-2.6.0-git166-a4dbe6f-linux.zip \
-                01bd4a02b92ce129183e63a415dae45ca2555db23e2429fdfc99462364a7142e \
+unpack -s linux https://builds.limetech.io/files/accelerator-2.6.0-git167-64931dd-linux.zip \
+                3e10aedbb93fcf343853d68e37fb7fffa6c7282eb9422d4a2ca5a961ab731c46 \
                 'addons/sourcemod/extensions/*' 'addons/sourcemod/gamedata/*'
 unpack https://github.com/nuxencs/NoLobbyReservation/releases/download/v0.0.1/NoLobbyReservation.zip \
        0190a963dbc4bbc4dd7f5ab2aed2363a13639159914ad3eb4f232ae7da164d37 \
@@ -149,8 +149,8 @@ unpack https://github.com/GAMMACASE/NightVision/releases/download/1.0.1/nightvis
 fetch addons/sourcemod/plugins/its-too-dark.smx \
       https://github.com/misscatmint/its-too-dark/releases/download/1.0/its-too-dark.smx \
       41cadfa2a6090e2b102a8fd1235224d36592a3b12d06c63bfc7ed84c486e9909
-unpack https://github.com/FemboyKZ/sm-missedby/releases/download/1.0.3/fkz-missedby.zip \
-       bea547cd9ce435cdcba5d4dbc0adc66c5f3c531403e312cfafc328d66ff1b356 \
+unpack https://github.com/FemboyKZ/sm-missedby/releases/download/1.0.7/fkz-missedby.zip \
+       329c7bfa12b0ae67e7802e12bd8b7e8271a21e92b06b22b38ebd4516612c797f \
        'addons/sourcemod/configs/*' 'addons/sourcemod/plugins/*'
 unpack https://github.com/BadServersNet/sm-vanilla-tier/releases/download/v1.0.5/vanilla-tier-v1.0.5.tar.gz \
        657e0e0afee1637f9c3efebe788d891de6dcfe31140543cf312f631767da151f \
