@@ -7,8 +7,8 @@ set -Eeuo pipefail
 
 # Swappable with build args or environment variables (see README); empty
 # means default.
-: "${GOKZ:=https://github.com/misscatmint/gokz/releases/download/3.8.0-srs3/GOKZ-v3.8.0-srs3.zip}"
-: "${GOKZ_SHA256:=2e41a375b21a05aba5712fce785da12b9cc140a3fda1531f9e2ef9e79d64afc5}"
+: "${GOKZ:=https://github.com/misscatmint/gokz/releases/download/3.8.0-srs4/GOKZ-v3.8.0-srs4.zip}"
+: "${GOKZ_SHA256:=501b769d493c03629d7f1fda345d57658328c39ee691e346b4f4256c58d4f8ea}"
 : "${STEAMWORKS:=https://github.com/alliedmodders/SM-SteamWorks/releases/download/v1.2.167/SteamWorks-1.2.167-sm1.12-linux.tar.gz}"
 : "${STEAMWORKS_SHA256:=af5d01b170b866f9e377d3739bded46138044cc54fb7c381ba77d34e07bb783c}"
 : "${GLOBALAPI:=https://github.com/KZGlobalTeam/csgo-sm-globalapi/releases/download/2.1.0/GlobalAPI-v2.1.0.zip}"
