@@ -111,9 +111,8 @@ unpack https://github.com/danzayau/MovementAPI/releases/download/2.5.0/MovementA
        5d387a922917ee4be0d2f125e7fd4369f964ad05e8094f8f04a669627baa3078 \
        'addons/sourcemod/gamedata/*' 'addons/sourcemod/plugins/*'
 unpack "$GOKZ" "$GOKZ_SHA256" \
-       'addons/sourcemod/gamedata/*' 'addons/sourcemod/plugins/*' \
-       'addons/sourcemod/translations/*' 'cfg/*' 'maps/*' 'materials/*' \
-       'models/*' 'sound/*'
+       'addons/sourcemod/*' 'cfg/*' 'maps/*' 'materials/*' 'models/*' \
+       'sound/*'
 unpack "$GLOBALAPI" "$GLOBALAPI_SHA256" 'addons/sourcemod/plugins/*'
 fetch addons/sourcemod/plugins/KZServerAdvisor.smx \
       https://github.com/KZGlobalTeam/csgo-kz-server-advisor/releases/download/1.2.0/KZServerAdvisor-v1.2.0.smx \
