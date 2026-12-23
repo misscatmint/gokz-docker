@@ -36,7 +36,7 @@ docker compose up -d
 docker compose attach gokz      # server console (detach with Ctrl-P Ctrl-Q)
 ```
 
-Both containers use the host's timezone through the `/etc/localtime` mount. To
+The example uses the host's timezone through the `/etc/localtime` mount. To
 give a container its own timezone instead, drop the mount and set `TZ`, e.g.
 `TZ: America/Chicago`.
 
@@ -139,6 +139,66 @@ Delete maps that fail their checksum, so the next sync downloads them again:
 docker compose exec gokz-maps /maps.sh verify
 ```
 
+## Sharing replays between two servers
+
+If two servers share one database, each one lists the other's times but can't
+play their replays. The optional `gokz-replays` container fixes that. Every
+minute, it sends the server's new replays to the other server. It never deletes
+anything, and if the other server is down, it catches up later.
+
+The connection isn't encrypted, so only use this over a private network, such
+as WireGuard. The network has to be up before Docker starts, or the container
+can't use its address after a reboot. For WireGuard's `wg0`, put this in
+`/etc/systemd/system/docker.service.d/wireguard.conf`:
+
+```ini
+[Unit]
+Wants=wg-quick@wg0.service
+After=wg-quick@wg0.service
+```
+
+Example `compose.yaml` for a server at `10.0.0.1`, where the other one is at
+`10.0.0.2`:
+
+```yaml
+  gokz-replays:
+    build:
+      context: https://github.com/misscatmint/gokz-docker.git
+      target: replays
+    restart: unless-stopped
+    user: "1000:1000" # see Permissions
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: local
+    environment:
+      PEER: 10.0.0.2
+    secrets: [replays-password]
+    volumes:
+      - ./data/csgo/addons/sourcemod/data/gokz-replays:/replays
+    ports:
+      - 10.0.0.1:8730:8730
+
+secrets:
+  replays-password:
+    file: ./replays-password
+```
+
+Start the game server once first, so that it creates the replay folder. Then
+create the password and copy the file to the other server:
+
+```sh
+(umask 077 && openssl rand -hex 24 > replays-password)
+sudo chown 1000:1000 replays-password
+```
+
+To send everything again, such as after moving in a whole folder of replays,
+delete `.synced` in the replay folder. Files that the other server already has
+are skipped.
+
+This container can't run as root, so `user: "0:0"` from
+[Permissions](#permissions) doesn't work for it.
+
 ## Logs
 
 The server console is also written to `data/csgo/logs/console-<port>.log`, with
@@ -184,13 +244,13 @@ your API keys, so don't share them publicly.
 
 ## Permissions
 
-Both containers run as 1000:1000 and never as root, so they can't fix
+All containers run as 1000:1000 and never as root, so they can't fix
 ownership for you. Every directory you mount, and every mount point inside
 `data`, has to exist and be writable by that user before the first start
 (the `mkdir` and `chown` in the [example](#example-composeyaml)). If Docker
 creates a missing one itself, root owns it and the server can't write to it.
 
-- **Different owner:** set `user: "UID:GID"` on both services to the owner of
+- **Different owner:** set `user: "UID:GID"` on all services to the owner of
   your data directory.
 - **Rootless Docker:** set `user: "0:0"` on both services and skip the `chown`.
   Root inside the container is your own user on the host, so it owns your files
@@ -270,7 +330,7 @@ zip has everything the full zip has except configs, and fails if it doesn't.
 
 ```sh
 make lint       # shellcheck and hadolint, run in Docker
-make build      # build both images, which checks every pinned download
+make build      # build all images, which checks every pinned download
                 # (takes the same GOKZ=… variables as make bundle)
 make check      # both of the above
 make bundle     # add-on zips in dist/ (see above); make clean removes them

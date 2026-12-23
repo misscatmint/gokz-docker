@@ -42,6 +42,15 @@ COPY --chmod=755 maps/crontab maps/maps.sh maps/publish.sh /
 USER 1000:1000
 CMD ["/usr/local/bin/supercronic", "/crontab"]
 
+FROM base AS replays
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends rsync && \
+    rm -rf /var/lib/apt/lists/*
+COPY --chmod=755 replays/entrypoint.sh replays/sync.sh /
+COPY --chmod=644 replays/rsyncd.conf /
+USER 1000:1000
+CMD ["nice", "-n", "19", "ionice", "-c", "3", "/entrypoint.sh"]
+
 FROM base
 ENV FLAGS= \
     HOME=/data \
