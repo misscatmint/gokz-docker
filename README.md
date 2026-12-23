@@ -139,12 +139,12 @@ Delete maps that fail their checksum, so the next sync downloads them again:
 docker compose exec gokz-maps /maps.sh verify
 ```
 
-## Sharing replays between two servers
+## Sharing replays between servers
 
-If two servers share one database, each one lists the other's times but can't
-play their replays. The optional `gokz-replays` container fixes that. Every
-minute, it sends the server's new replays to the other server. It never deletes
-anything, and if the other server is down, it catches up later.
+If several servers share one database, each one lists the others' times but
+can't play their replays. The optional `gokz-replays` container fixes that.
+Every minute, it sends the server's new replays to all the others. It never
+deletes anything, and if a server is down, it catches up later.
 
 The connection isn't encrypted, so only use this over a private network, such
 as WireGuard. The network has to be up before Docker starts, or the container
@@ -157,8 +157,8 @@ Wants=wg-quick@wg0.service
 After=wg-quick@wg0.service
 ```
 
-Example `compose.yaml` for a server at `10.0.0.1`, where the other one is at
-`10.0.0.2`:
+Example `compose.yaml` for a server at `10.0.0.1`, where the others are at
+`10.0.0.2` and `10.0.0.3`:
 
 ```yaml
   gokz-replays:
@@ -172,7 +172,7 @@ Example `compose.yaml` for a server at `10.0.0.1`, where the other one is at
     logging:
       driver: local
     environment:
-      PEER: 10.0.0.2
+      PEERS: 10.0.0.2 10.0.0.3
     secrets: [replays-password]
     volumes:
       - ./data/csgo/addons/sourcemod/data/gokz-replays:/replays
@@ -185,16 +185,21 @@ secrets:
 ```
 
 Start the game server once first, so that it creates the replay folder. Then
-create the password and copy the file to the other server:
+create the password and copy the file to the other servers:
 
 ```sh
 (umask 077 && openssl rand -hex 24 > replays-password)
 sudo chown 1000:1000 replays-password
 ```
 
-To send everything again, such as after moving in a whole folder of replays,
-delete `.synced` in the replay folder. Files that the other server already has
-are skipped.
+To send everything again, such as after moving in a whole folder of replays or
+reinstalling one of the other servers, delete the `.synced-` files in the
+replay folder. Files that the other servers already have are skipped.
+
+To add a server later, first add it to `PEERS` on only one of the others. Once
+that one has sent it all the replays, add it to the rest. Otherwise they all
+send it the same files at once. For a server at `10.0.0.4`, the first copy is
+done when `.synced-10.0.0.4` appears in the sender's replay folder.
 
 This container can't run as root, so `user: "0:0"` from
 [Permissions](#permissions) doesn't work for it.
