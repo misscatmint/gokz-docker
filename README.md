@@ -139,6 +139,19 @@ Delete maps that fail their checksum, so the next sync downloads them again:
 docker compose exec gokz-maps /maps.sh verify
 ```
 
+## Sharing chat between servers
+
+If several servers share one MariaDB database (the `gokz` entry in
+`databases.cfg`), the bundled
+[gokz-crosschat](https://github.com/misscatmint/gokz-crosschat) shows each
+server's chat, finished runs, records and jumpstats on the others. Give each
+server its own `gokz_chat_prefix` in `cfg/sourcemod/gokz/gokz-core.cfg`, so
+players can tell where a line is from.
+
+With the default SQLite database, gokz-crosschat turns itself off and logs
+`The "gokz" database must be MariaDB, not sqlite.` This is harmless, and
+everything else works as usual.
+
 ## Sharing replays between servers
 
 If several servers share one database, each one lists the others' times but
