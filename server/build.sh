@@ -7,8 +7,8 @@ set -Eeuo pipefail
 
 # Swappable with build args or environment variables (see README); empty
 # means default.
-: "${GOKZ:=https://github.com/misscatmint/gokz/releases/download/3.8.0-srs4/GOKZ-v3.8.0-srs4.zip}"
-: "${GOKZ_SHA256:=501b769d493c03629d7f1fda345d57658328c39ee691e346b4f4256c58d4f8ea}"
+: "${GOKZ:=https://github.com/misscatmint/gokz/releases/download/3.8.0-srs5/GOKZ-v3.8.0-srs5.zip}"
+: "${GOKZ_SHA256:=bef6135161e7ac58bdc769a909329aad37c7bc6c3a3085d7d1ea6dff9db4a33a}"
 : "${STEAMWORKS:=https://github.com/alliedmodders/SM-SteamWorks/releases/download/v1.2.167/SteamWorks-1.2.167-sm1.12-linux.tar.gz}"
 : "${STEAMWORKS_SHA256:=af5d01b170b866f9e377d3739bded46138044cc54fb7c381ba77d34e07bb783c}"
 : "${GLOBALAPI:=https://github.com/KZGlobalTeam/csgo-sm-globalapi/releases/download/2.1.0/GlobalAPI-v2.1.0.zip}"
@@ -154,9 +154,6 @@ unpack https://github.com/FemboyKZ/sm-missedby/releases/download/1.0.7/fkz-misse
 unpack https://github.com/BadServersNet/sm-vanilla-tier/releases/download/v1.0.5/vanilla-tier-v1.0.5.tar.gz \
        657e0e0afee1637f9c3efebe788d891de6dcfe31140543cf312f631767da151f \
        ./addons/sourcemod/plugins
-unpack https://github.com/misscatmint/gokz-ljroom-tp/releases/download/2.3.2/gokz-ljroom-tp-2.3.2.zip \
-       e7c6a879d85101ebe914d059c2c9c52c195e48828a549febdce6af04b7c16ca2 \
-       'addons/sourcemod/configs/*' 'addons/sourcemod/plugins/*'
 unpack https://github.com/komashchenko/PTaH/releases/download/v1.1.4/linux.zip \
        fad4076778c7fc5abf80a3f12b34906f6b68c2ab1d1128b9ee92ce7ec412dbcf \
        'addons/sourcemod/extensions/*' 'addons/sourcemod/gamedata/*'
