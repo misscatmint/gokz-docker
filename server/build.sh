@@ -82,8 +82,8 @@ unpack https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.
        12605ab107b2dbf0c3820b48c37b0e5fc0dde92acbb8d7282e6a92d06aa36a74
 unpack https://github.com/misscatmint/mm-autorestart/releases/download/4.0.0/autorestart-linux-mm-1.12.zip \
        1caf50489958e6613b5bf103636bcd392ef92f85194abf862dc8501b6c68a194
-unpack https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7265/sourcemod-1.12.0-git7265-linux.tar.gz \
-       10e91e2baf0417eb8ee1d2a378f2fc7e4375741fb823773f89f80ce85b277e49 \
+unpack https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7268/sourcemod-1.12.0-git7268-linux.tar.gz \
+       cddbf9f07df9d25d11359ea81694c3b823e9a83d67bbbb3270fb40bfcf43d9ff \
        --exclude=addons/sourcemod/scripting
 unpack -s linux https://builds.limetech.io/files/accelerator-2.6.0-git167-64931dd-linux.zip \
                 3e10aedbb93fcf343853d68e37fb7fffa6c7282eb9422d4a2ca5a961ab731c46 \
@@ -104,8 +104,8 @@ unpack -a "$STEAMWORKS" "$STEAMWORKS_SHA256" addons/sourcemod/extensions
 fetch addons/sourcemod/plugins/dlmap.smx \
       https://github.com/misscatmint/sm-dlmap/releases/download/0.5/dlmap.smx \
       cb5aa46aaf678a958ff0511226469ca52988e5fe35815d101350d02c543d7ca4
-unpack https://github.com/FemboyKZ/sm-server-whitelist-advanced/releases/download/1.6.2/serverwhitelistadvanced-1.6.2.zip \
-       6d8217988ed4856ed60406f3e8f8237596ef7cf216abeba96b0e56081cd5fdeb \
+unpack https://github.com/FemboyKZ/sm-server-whitelist-advanced/releases/download/1.6.4/serverwhitelistadvanced-1.6.4.zip \
+       17a8c351c65bd299d127be5e164a8a5e091c0de370d9709fdf24aea47346ef51 \
        'addons/sourcemod/plugins/*'
 unpack https://github.com/danzayau/MovementAPI/releases/download/2.5.0/MovementAPI-v2.5.0-SM1.12.zip \
        5d387a922917ee4be0d2f125e7fd4369f964ad05e8094f8f04a669627baa3078 \
