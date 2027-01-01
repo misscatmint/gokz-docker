@@ -104,6 +104,9 @@ unpack -a "$STEAMWORKS" "$STEAMWORKS_SHA256" addons/sourcemod/extensions
 fetch addons/sourcemod/plugins/dlmap.smx \
       https://github.com/misscatmint/sm-dlmap/releases/download/0.5/dlmap.smx \
       cb5aa46aaf678a958ff0511226469ca52988e5fe35815d101350d02c543d7ca4
+unpack https://github.com/misscatmint/sm-map-menu/releases/download/v1.0.0/sm-map-menu-1.0.0.zip \
+       023267aad9aaf796ad38457cae662059322d715a16e568a08f4dc446fa70f4b1 \
+       'addons/sourcemod/plugins/*'
 unpack https://github.com/FemboyKZ/sm-server-whitelist-advanced/releases/download/1.6.4/serverwhitelistadvanced-1.6.4.zip \
        17a8c351c65bd299d127be5e164a8a5e091c0de370d9709fdf24aea47346ef51 \
        'addons/sourcemod/plugins/*'
