@@ -132,8 +132,8 @@ unpack https://github.com/misscatmint/sm-distbug/releases/download/v4.0.0-beta.1
 unpack https://github.com/BadServersNet/sm-zone-stopwatch/releases/download/v1.0.3/zone-stopwatch-v1.0.3.tar.gz \
        8cde796a90b191f8a953bfe2561cfd1e34b791e55f27796aad990218e3ed58b5 \
        ./addons/sourcemod/plugins
-unpack https://github.com/zer0k-z/more-stats/releases/download/v3.1.2/more-stats.zip \
-       79721f8e511a73d636dda5b093599b2928022e74b81e9cf36634bc35502da060 \
+unpack https://github.com/FemboyKZ/more-stats/releases/download/v4.0.0/more-stats.zip \
+       01e1e444ab22f0ce1a02dd7848fd26df2dce015f7761fcddceeca456333578dc \
        'addons/sourcemod/plugins/*'
 unpack https://github.com/misscatmint/sm-showtriggers/releases/download/v1.0.0/sm-showtriggers-1.0.0.zip \
        8924b13a2903010fe7df30bad31fae3eeff2c7c8097ca8abed0762f863a44f14 \
