@@ -78,12 +78,12 @@ unpack https://github.com/zer0k-z/csgo-multi-appid/releases/download/v1.0.2/csgo
        a7b8f0073328d592481eb48f16e9e1479fac66200e9eda67b4e0ec9dce8ecc39
 unpack https://github.com/misscatmint/csgo-steam-reconnect/releases/download/v1.0.0/csgo-steam-reconnect-v1.0.0-linux.zip \
        04bfbf9d3524bdeb4410ce475bb60b0eb57baf97b6545cc00a0ce5d9a5faa157
-unpack https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1231/mmsource-1.12.0-git1231-linux.tar.gz \
-       12605ab107b2dbf0c3820b48c37b0e5fc0dde92acbb8d7282e6a92d06aa36a74
+unpack https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1232/mmsource-1.12.0-git1232-linux.tar.gz \
+       998357480653083209741278558d3296dfe39bfde8431a6fa2eeab178f867385
 unpack https://github.com/misscatmint/mm-autorestart/releases/download/4.0.0/autorestart-linux-mm-1.12.zip \
        1caf50489958e6613b5bf103636bcd392ef92f85194abf862dc8501b6c68a194
-unpack https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7268/sourcemod-1.12.0-git7268-linux.tar.gz \
-       cddbf9f07df9d25d11359ea81694c3b823e9a83d67bbbb3270fb40bfcf43d9ff \
+unpack https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7273/sourcemod-1.12.0-git7273-linux.tar.gz \
+       6c99613cbeb76caa12cd5bbe464fa2461d09b809685d13c88d163e4b8709d609 \
        --exclude=addons/sourcemod/scripting
 unpack -s linux https://builds.limetech.io/files/accelerator-2.6.0-git167-64931dd-linux.zip \
                 3e10aedbb93fcf343853d68e37fb7fffa6c7282eb9422d4a2ca5a961ab731c46 \
@@ -120,8 +120,8 @@ fetch addons/sourcemod/plugins/KZServerAdvisor.smx \
 fetch addons/sourcemod/plugins/scoreboardtimer.smx \
       https://github.com/DevRuto/GOKZ-Scoreboard-Timer/releases/download/0.05/scoreboardtimer.smx \
       a1874c9524b318c1ef305ace5f3a446eff2d4af2ba3c430c250fe8f9326b3835
-unpack https://github.com/misscatmint/movementhud/releases/download/v3.1.0-srs/movementhud-v3.1.0-srs.zip \
-       f192d0044aa7bb120233519501ee27b37074ab3f5dc3a383f665ab59bf97a53d \
+unpack https://github.com/misscatmint/movementhud/releases/download/v3.2.1-srs/movementhud-v3.2.1-srs.zip \
+       c9d026ba8566de8c535f404940cd6b613ffce8fa785944526d2b798266a3e01c \
        'addons/sourcemod/gamedata/*' 'addons/sourcemod/plugins/*'
 fetch addons/sourcemod/plugins/showpos.smx \
       https://github.com/zer0k-z/showpos/releases/download/v0.0.2/showpos.smx \

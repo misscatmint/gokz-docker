@@ -1,5 +1,5 @@
 SHELLCHECK := koalaman/shellcheck:v0.12.0@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149
-HADOLINT := hadolint/hadolint:v2.19.0@sha256:bc75d960fda2b159d4cb351f4c0858bc96b0084ec2620de1dd64a8311f2aa202
+HADOLINT := hadolint/hadolint:v2.20.0@sha256:7e7f666cce0dbb21a0e4b0fea3de46ad2bb721202c45ec6653412292fce94d42
 LINT := docker run --rm -v "$(CURDIR):/mnt:ro" -w /mnt
 # build.sh's swappable components; a --build-arg without a value takes it from
 # the environment (or make's command line) and is skipped when that's unset.
