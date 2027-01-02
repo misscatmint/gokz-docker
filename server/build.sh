@@ -123,8 +123,8 @@ fetch addons/sourcemod/plugins/KZServerAdvisor.smx \
 fetch addons/sourcemod/plugins/scoreboardtimer.smx \
       https://github.com/DevRuto/GOKZ-Scoreboard-Timer/releases/download/0.05/scoreboardtimer.smx \
       a1874c9524b318c1ef305ace5f3a446eff2d4af2ba3c430c250fe8f9326b3835
-unpack https://github.com/misscatmint/movementhud/releases/download/v3.2.1-srs/movementhud-v3.2.1-srs.zip \
-       c9d026ba8566de8c535f404940cd6b613ffce8fa785944526d2b798266a3e01c \
+unpack https://github.com/FemboyKZ/movementhud/releases/download/v3.3.0/movementhud-v3.3.0.zip \
+       725f66c4d7e8870fe578d98893518e9823afbca8ad3902162264bbe245137fe9 \
        'addons/sourcemod/gamedata/*' 'addons/sourcemod/plugins/*'
 fetch addons/sourcemod/plugins/showpos.smx \
       https://github.com/zer0k-z/showpos/releases/download/v0.0.2/showpos.smx \
